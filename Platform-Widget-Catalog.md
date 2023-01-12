@@ -343,7 +343,7 @@ Uses:
 | Cupertino | CupertinoActionSheet | cupertino: (_, __) => CupertinoPopupMenuData(...) |
 
 
-## Modal bottom sheet
+## Platform Modal bottom sheet
 
 Display the platform specific modal bottom sheet...
 
@@ -372,7 +372,7 @@ Uses:
     );
 ```
 
-## Date picker
+## Platform Date picker
 
 Display either the default `material` date picker or use a slightly opioninated version of a date picker for `cupertino` which uses a bottom sheet.
 
