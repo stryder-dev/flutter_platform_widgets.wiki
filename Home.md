@@ -1,10 +1,3 @@
-* [Installation](#installation)
-* [How it works](#how-it-works)
-* [Getting started](#getting-started)
-
-
-***
-
 # Installation
 
 > pub.dev: https://pub.dev/packages/flutter_platform_widgets/install
@@ -36,7 +29,7 @@ You can also specify what design language you want for any supported platforms w
 * Windows
 * Linux
 
-# Getting started <a name="getting-started"></a>
+# Getting started 
 
 To make the most out of a single `PlatformWidget` it is best to replace the `MaterialApp` with the `PlatformApp` and to add the `PlatformProvider` widget above it. Although strictly both are not required, some platform specific widgets may expect them to be present.
 
@@ -69,18 +62,48 @@ Notable properties on the `PlatformApp` widget include...
 |---|---|
 | PlatformApp.router  | Named constructor which configures the underlying `MaterialAp.router` or `CupertinoApp.router` widgets  |
 
-### Important
+### PlatformProvider settings
 
-If you plan to use a mixture of `Material` and `Cupertino` widgets within your app and use `PlatformApp` for iOS then you need to set the following
+There are a number of settings that you can set that applies to the entire application when you add `PlatformProvider` above the main `PlatformApp` widget. To have additional settings, just add it to `settings` of the provider.
 
 ```dart
 PlatformProvider(
-  settings: PlatformSettingsData(iosUsesMaterialWidgets: true),
+  settings: PlatformSettingsData(...),
   builder: ...
 )
 ```
 
+#### Properties
+
+**iosUsesMaterialWidgets**
+
+If you plan to use a mixture of `Material` and `Cupertino` widgets within your app and use `PlatformApp` for iOS then you need to set the following
+
 This is because `material` widgets expect a `Scaffold` or `Material` parent widget which by default is not added when using the `cupertino` widgets.
+
+**platformStyle**
+
+By default the style of an android application will take the `material` style, and an apple application will take the `cupertino` style. You can change what style the target platform will have by setting the `platformStyle` property.
+
+The following are the defaults used.
+
+| Platform  | Style  |
+|---|---|
+| android  |  Material  |
+| windows  |  Material  |
+| web  |  Material  |
+| fushia  |  Material  |
+| linux  |  Material  |
+| ios  |  Cupertino  |
+| macos  |  Cupertino  |
+
+**iosUseZeroPaddingForAppbarPlatformIcon**
+
+From v2.1 you can ensure that for a `PlatformIconButton` added to the cupertino app bar have zero padding which is required to visually align properly on the app bar. This zero padding is ignored if the `PlatformIconButton` already has a padding added to it.
+
+**legacyIosUsesMaterialWidgets**
+
+Not recommended to set, however exists for older projects that want to ensure a `Material` as a parent. Prefer setting `iosUsesMaterialWidgets`
 
 ### Extended properties
 
