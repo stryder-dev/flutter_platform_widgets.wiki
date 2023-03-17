@@ -165,6 +165,19 @@ Uses:
 | Material | TextButton | material: (_, __)  => MaterialDialogActionData(...) |
 | Cupertino | CupertinoDialogAction | cupertino: (_, __) => CupertinoDialogActionData(...) |
 
+## Platform List Tile
+
+`library version >3.1.0`
+
+A platform list tile that renders a `ListTile` for material or a `CupertinoListTile` for cupertino.
+
+```dart
+PlatformListTile(
+  title: 'title', 
+  onTap: () => Navigator.pop(context),
+),
+```
+
 ## Platform Elevated button 
 
 A platform button that renders an `ElevatedButton` or `ElevatedButton.icon` for material or a `CupertinoButton.filled` for cupertino.
@@ -175,6 +188,15 @@ PlatformElevatedButton(
   onPressed: () => Navigator.pop(context),
 ),
 ``` 
+**Note**
+
+The title is a required parameter as that is a required parameter for the `CupertinoListTile`. You can have different titles between material and cupertino when setting the `material` or `cupertino` properties
+
+Uses:
+| Platform  | Widget  | Extended props add...
+|---|---|---|
+| Material | ListTile | material: (_, __)  => MaterialListTileData(...) |
+| Cupertino | CupertinoListTile | cupertino: (_, __) => CupertinoListTileData(...) |
 
 **Note**
 The icon can only be applied to a the material `ElevatedButton` when the `icon` property is set. There is no corresponding icon button for cupertino.
