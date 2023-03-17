@@ -167,7 +167,7 @@ Uses:
 
 ## Platform List Tile
 
-`library version >3.1.0`
+`library version >=3.1.0`
 
 A platform list tile that renders a `ListTile` for material or a `CupertinoListTile` for cupertino.
 
