@@ -105,6 +105,12 @@ From v2.1 you can ensure that for a `PlatformIconButton` added to the cupertino 
 
 Not recommended to set, however exists for older projects that want to ensure a `Material` as a parent. Prefer setting `iosUsesMaterialWidgets`
 
+**wrapCupertinoAppBarMiddleWithMediaQuery**
+
+package version >=3.2.0
+
+Controls whether the `CupertinoNavigationBar` middle property is wrapped with a MediaQuery as defined in this flutter issue: https://github.com/flutter/flutter/issues/42759#issuecomment-591087271. This has a default value of `true` which will change the behaviour of the from version 3.1.0 of the package. If the behaviour is not required then set this property to `false`
+
 ### Extended properties
 
 Each platform widget has the list of properties shared between `material` and `cupertino` within the platform constructor itself, in the same way the default flutter widgets are made. However not all properties are common between the two. So in this case you can further customise the platform widget specifically for the target platform.
