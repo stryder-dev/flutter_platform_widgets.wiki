@@ -88,7 +88,7 @@ final cupertinoDarkTheme = MaterialBasedCupertinoThemeData(
         textTheme: CupertinoTextThemeData(
           navActionTextStyle: darkDefaultCupertinoTheme
               .textTheme.navActionTextStyle
-              .copyWith(color: darkTheme.primaryColor),
+              .copyWith(color: const Color(0xF0F9F9F9)),
           navLargeTitleTextStyle: darkDefaultCupertinoTheme
               .textTheme.navLargeTitleTextStyle
               .copyWith(color: const Color(0xF0F9F9F9)),
