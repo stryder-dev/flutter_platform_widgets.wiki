@@ -150,7 +150,7 @@ PlatformProvider(
 ),
 ```
 
-### Change theme when platform changes
+## Change theme when platform changes
 
 In cases where your app can switch between material and cupertino themes (much like the example from this project) you need to make sure the correct theme is kept the same. 
 
