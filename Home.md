@@ -54,7 +54,7 @@ Properties on `PlatformProvider` widget include...
 |---|---|
 | initialPlatform  | A platform override value from `TargetPlatform` or null to default to the device's platform  |
 | settings  | An instance of type `PlatformSettingsData` which can control what platform gets what design language widgets  |
-| builder (required) | The main builder function which typically has the `PlatformApp` as its child  |
+| builder (required) | The main builder function which typically has the `PlatformApp` or `PlatformTheme` as its child  |
 
 Notable properties on the `PlatformApp` widget include...
 
