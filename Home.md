@@ -31,22 +31,27 @@ You can also specify what design language you want for any supported platforms w
 
 # Getting started 
 
-To make the most out of a single `PlatformWidget` it is best to replace the `MaterialApp` with the `PlatformApp` and to add the `PlatformProvider` widget above it. Although strictly both are not required, some platform specific widgets may expect them to be present.
+To make the most out of a single `PlatformWidget` it is best to replace the `MaterialApp` with the `PlatformApp` and to add the `PlatformProvider` widget above it. Although strictly both are not required, some platform specific widgets may expect them to be present. from v3.3 onwards a `PlatformTheme` widget can be added between `PlatformProvider` and `PlatformApp` to control the light and dark themes of both the material and cupertino style independently of each other.
 
 Replace the `MaterialApp` with the following...
 ```dart
 PlatformProvider(
-  builder: (context) => PlatformApp(
-    localizationsDelegates: <LocalizationsDelegate<dynamic>>[
-      DefaultMaterialLocalizations.delegate,
-      DefaultWidgetsLocalizations.delegate,
-      DefaultCupertinoLocalizations.delegate,
-    ],
-    title: 'Flutter Platform Widgets',
-    home: _YourHomePage_(),
+  builder: (context) => 
+    PlatformTheme(
+      builder: (context) => PlatformApp(
+        localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+          DefaultMaterialLocalizations.delegate,
+          DefaultWidgetsLocalizations.delegate,
+          DefaultCupertinoLocalizations.delegate,
+        ],
+        title: 'Flutter Platform Widgets',
+        home: _YourHomePage_(),
+     ),
   ),
 )
 ```
+
+Note: setting `localizationsDelegates` property is recommended since localizations are not by default used within Cupertino, particularly if you mix and match material and cupertino widgets within your application.
 
 Properties on `PlatformProvider` widget include...
 
